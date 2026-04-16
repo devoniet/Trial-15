@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Bull Flavor Matchmaker</title>
+    <style>
+        /* CSS stays in this file for the assignment requirement */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #002060; /* Red Bull Blue */
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        #quiz-container {
+            background-color: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 { color: #002060; margin-top: 0; }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #002060;
+            background: none;
+            color: #002060;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #ffcc00; /* Red Bull Yellow */
+            border-color: #ffcc00;
+        }
+
+        #result {
+            display: none;
+            animation: fadeIn 1s;
+        }
+
+        .flavor-name {
+            font-size: 24px;
+            color: #cc0000; /* Red Bull Red */
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div id="quiz-container">
+    <div id="quiz">
+        <h1>Flavor Matchmaker</h1>
+        <p id="question">How are your energy levels right now?</p>
+        <div id="options">
+            <button class="btn" onclick="nextQuestion('A')">I'm a zombie. Help.</button>
+            <button class="btn" onclick="nextQuestion('B')">Chill, just vibing.</button>
+            <button class="btn" onclick="nextQuestion('C')">Ready to party!</button>
+        </div>
+    </div>
+
+    <div id="result">
+        <h2>Your Perfect Match:</h2>
+        <p class="flavor-name" id="flavor-display"></p>
+        <p id="flavor-desc"></p>
+        <button class="btn" onclick="location.reload()">Take Again</button>
+        <br>
+        <a href="fromScratch.html" style="font-size: 12px; color: #666;">Back to Scratch Page</a>
+    </div>
+</div>
+
+<script>
+    // Simple logic for the "AI" collaboration
+    const questions = [
+        { q: "What's your ideal weekend activity?", a: "Studying/Working", b: "Beach or Pool", c: "Skydiving (or thinking about it)" },
+        { q: "Pick a color palette:", a: "Classic Blue/Silver", b: "Pastel Pinks/Peaches", c: "Bright Neon Tropical" }
+    ];
+
+    let currentStep = 0;
+    let scores = { A: 0, B: 0, C: 0 };
+
+    function nextQuestion(choice) {
+        scores[choice]++;
+        
+        if (currentStep < questions.length) {
+            document.getElementById('question').innerText = questions[currentStep].q;
+            let btns = document.getElementsByClassName('btn');
+            btns[0].innerText = questions[currentStep].a;
+            btns[1].innerText = questions[currentStep].b;
+            btns[2].innerText = questions[currentStep].c;
+            currentStep++;
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        document.getElementById('quiz').style.display = 'none';
+        document.getElementById('result').style.display = 'block';
+
+        let winner = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+        
+        const results = {
+            'A': { name: 'Original Red Bull', desc: 'The classic. You need focus and results. No fluff.' },
+            'B': { name: 'Juneberry or White Peach', desc: 'You value aesthetic and flavor. Sophisticated yet fueled.' },
+            'C': { name: 'Tropical or Strawberry Apricot', desc: 'High energy and bold choices. You give the wings!' }
+        };
+
+        document.getElementById('flavor-display').innerText = results[winner].name;
+        document.getElementById('flavor-desc').innerText = results[winner].desc;
+    }
+</script>
+
+</body>
+</html>
